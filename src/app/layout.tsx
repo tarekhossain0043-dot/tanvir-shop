@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-const inter = Inter({ subsets: ["latin"] });
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["200", "300", "400", "500", "600", "700"],
+});
 
 export const metadata: Metadata = {
-  title: "Lama Dev E-Commerce Application",
+  title: "Tanvir E-Commerce Application",
   description: "A complete e-commerce application with Next.js and Wix",
 };
 
@@ -16,7 +21,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={outfit.className}>
+        <Navbar />
+        <div className="px-4 sm:px-5 md:px-8 lg:px-16 xl:px-32 2xl:px-64">
+          {children}
+        </div>
+        <Footer />
+      </body>
     </html>
   );
 }
